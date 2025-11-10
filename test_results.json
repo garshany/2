@@ -1,0 +1,178 @@
+{
+  "sql_injection": [
+    {
+      "payload": "Basic OR",
+      "status": 503,
+      "response_time": "0.37s",
+      "response_length": 219
+    },
+    {
+      "payload": "Comment-based",
+      "status": 503,
+      "response_time": "0.36s",
+      "response_length": 219
+    },
+    {
+      "payload": "UNION-based",
+      "status": 503,
+      "response_time": "0.36s",
+      "response_length": 219
+    },
+    {
+      "payload": "Time-based",
+      "status": 503,
+      "response_time": "0.36s",
+      "response_length": 219
+    },
+    {
+      "payload": "Dangerous",
+      "status": 503,
+      "response_time": "0.36s",
+      "response_length": 219
+    },
+    {
+      "payload": "Boolean-based",
+      "status": 503,
+      "response_time": "0.37s",
+      "response_length": 219
+    }
+  ],
+  "xss": [
+    {
+      "payload": "Script tag",
+      "status": 503,
+      "response_length": 219
+    },
+    {
+      "payload": "IMG onerror",
+      "status": 503,
+      "response_length": 219
+    },
+    {
+      "payload": "SVG onload",
+      "status": 503,
+      "response_length": 219
+    },
+    {
+      "payload": "JavaScript URL",
+      "status": 503,
+      "response_length": 219
+    },
+    {
+      "payload": "Event handler",
+      "status": 503,
+      "response_length": 219
+    },
+    {
+      "payload": "Encoded",
+      "status": 503,
+      "response_length": 219
+    }
+  ],
+  "idor": [
+    {
+      "city_id": "-1",
+      "status": 503
+    },
+    {
+      "city_id": "0",
+      "status": 503
+    },
+    {
+      "city_id": "1",
+      "status": 503
+    },
+    {
+      "city_id": "2",
+      "status": 503
+    },
+    {
+      "city_id": "999",
+      "status": 503
+    },
+    {
+      "city_id": "9999",
+      "status": 503
+    },
+    {
+      "city_id": "abc",
+      "status": 503
+    },
+    {
+      "city_id": "'OR'1'='1",
+      "status": 503
+    }
+  ],
+  "rate_limit": {
+    "success": 0,
+    "blocked": 0,
+    "total": 30
+  },
+  "input_validation": [
+    {
+      "test": "Empty email",
+      "status": 503
+    },
+    {
+      "test": "Invalid email",
+      "status": 503
+    },
+    {
+      "test": "Very long string",
+      "status": 503
+    },
+    {
+      "test": "Null values",
+      "status": 503
+    },
+    {
+      "test": "Missing fields",
+      "status": 503
+    },
+    {
+      "test": "Invalid URL",
+      "status": 503
+    },
+    {
+      "test": "SQL in URL",
+      "status": 503
+    }
+  ],
+  "url_validation": [
+    {
+      "test": "Internal IP",
+      "url": "http://127.0.0.1/admin",
+      "status": 503
+    },
+    {
+      "test": "Metadata service",
+      "url": "http://169.254.169.254/latest/meta-data/",
+      "status": 503
+    },
+    {
+      "test": "File protocol",
+      "url": "file:///etc/passwd",
+      "status": 503
+    },
+    {
+      "test": "Evil domain",
+      "url": "https://evil.com/phishing",
+      "status": 503
+    },
+    {
+      "test": "JavaScript URL",
+      "url": "javascript:alert('XSS')",
+      "status": 503
+    },
+    {
+      "test": "Wrong domain",
+      "url": "https://notоzon.ru/cart",
+      "status": 503
+    },
+    {
+      "test": "HTTP instead HTTPS",
+      "url": "http://www.ozon.ru/cart?share=TEST",
+      "status": 503
+    }
+  ]
+}
